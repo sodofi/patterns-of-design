@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #F7F2EA;
+  --color-cream-deep: #EFE7D7;
+  --color-ink: #1F1B16;
+  --color-ink-soft: #4A413A;
+  --color-terracotta: #B5532A;
+  --color-terracotta-soft: #D87C52;
+  --color-moss: #5A6B3D;
+  --color-moss-soft: #8FA46C;
+  --color-warm-gray: #7A726B;
+  --color-warm-gray-soft: #C4BDB3;
+  --color-rule: #D8CFC0;
+
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  --color-cream: #F7F2EA;
+  --color-cream-deep: #EFE7D7;
+  --color-ink: #1F1B16;
+  --color-ink-soft: #4A413A;
+  --color-terracotta: #B5532A;
+  --color-terracotta-soft: #D87C52;
+  --color-moss: #5A6B3D;
+  --color-moss-soft: #8FA46C;
+  --color-warm-gray: #7A726B;
+  --color-warm-gray-soft: #C4BDB3;
+  --color-rule: #D8CFC0;
+}
+
+html {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "ss02", "cv11";
+}
+
+::selection {
+  background: var(--color-terracotta);
+  color: var(--color-cream);
+}
+
+/* Prose rhythm for long-form content */
+.prose-editorial {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--color-ink);
+}
+
+@media (min-width: 768px) {
+  .prose-editorial {
+    font-size: 1.1875rem;
+    line-height: 1.75;
+  }
+}
+
+.prose-editorial p + p {
+  margin-top: 1.25em;
+}
+
+/* Drop cap for opening paragraphs */
+.drop-cap::first-letter {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 4.5em;
+  line-height: 0.85;
+  float: left;
+  padding: 0.1em 0.12em 0 0;
+  color: var(--color-terracotta);
+}
+
+/* Hairline rule used near pull quotes and section dividers */
+.hairline {
+  height: 1px;
+  width: 100%;
+  background: var(--color-rule);
+}
+
+/* Focus rings: keep them visible, warm */
+:focus-visible {
+  outline: 2px solid var(--color-terracotta);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+/* Editorial display headings get tighter tracking and lighter weight */
+.display-serif {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}

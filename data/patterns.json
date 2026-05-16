@@ -1,0 +1,944 @@
+{
+    "$schema_note": "Single source of truth for the Patterns of Place website. Every pattern shares the same field schema for reusability. Image fields use Wikimedia Commons or Unsplash search URLs as the primary path because direct image hosting URLs change; the user should open each search URL, pick a strong image, download it, and drop the local filename into image_local_path before the site ships. illustration_prompt is the AI image prompt for the hand-drawn diagram that should accompany each pattern. Optional primary_source and image_diagram fields can be added per pattern to top-bill a canonical citation and a scanned diagram from the source. Shape: primary_source: {author, work, year, url}; image_diagram: {filename, caption, alt, credit, source_url}. The image_diagram.filename resolves to public/images/diagrams/{filename}. Missing fields are gracefully hidden on the detail page.",
+    "project": {
+      "title": "Patterns of Place",
+      "subtitle": "A visual pattern library for human flourishing through environmental design",
+      "tagline": "Nineteen patterns from the people who have studied how buildings, neighborhoods, and cities make humans feel alive.",
+      "thesis": "The way we shape buildings, streets, and cities decides how much community and contact with nature we get in our daily lives. This is a library of patterns, drawn from a hundred years of architects, urbanists, and biophilic researchers, that name what works and why. The long ambition behind this site is to design a place that lives by these patterns. The short ambition is to make the knowledge accessible to anyone who wants to think clearly about the shape of where they live.",
+      "author": "Sophia Dew",
+      "year": 2026,
+      "long_term_ambition": "To design and build a place that lives by these patterns.",
+      "voice_note": "Calm, direct, opinionated where it matters. No corporate sign-offs, no fortune-cookie one-liners, no em dashes."
+    },
+    "illustration_style": {
+      "master_prompt": "A hand-drawn architectural sketch in the style of Christopher Alexander's A Pattern Language. Fine ink linework on warm cream paper, slightly aged. Loose but precise, with the confidence of a single quick drawing rather than a labored rendering. Subtle warm wash of terracotta and moss-green watercolor in select spots, never filling more than 20 percent of the image. People and trees suggested rather than detailed. A few light pencil annotations or arrows where helpful. Hand-lettered title at the top in a quiet serif. Compositionally calm. Aspect ratio 4:3 or 3:4 depending on subject. The image should feel like a page from a thoughtful architect's notebook, not a digital illustration.",
+      "use_note": "Use the master_prompt as the leading instruction in every individual illustration prompt to keep the visual language consistent across all 21 patterns. Generate in the same image model session if possible. Recommended models: Midjourney v6+, Flux 1.1 Pro, or Imagen 3."
+    },
+    "scales": [
+      {
+        "id": "city",
+        "rank": 1,
+        "title": "City",
+        "intro": "The city is the container. If the container is wrong, even good neighborhoods and good homes are isolated outposts. The patterns at this scale govern how a person moves through their daily life and whether they encounter nature, strangers, and community as a matter of course.",
+        "hero_image_caption": "An aerial view of a dense, walkable city threaded with a continuous linear park.",
+        "hero_image_search_urls": [
+          "https://commons.wikimedia.org/w/index.php?search=Valencia+Turia+aerial&title=Special:MediaSearch&go=Go&type=image",
+          "https://commons.wikimedia.org/w/index.php?search=Copenhagen+aerial&title=Special:MediaSearch&go=Go&type=image",
+          "https://unsplash.com/s/photos/valencia-aerial"
+        ],
+        "what_kills_it": "Car-centered planning. Wide arterials, mandated parking minimums, single-use zoning, cul-de-sacs that prevent through-routes, setback rules that push buildings away from the sidewalk, and dispersed services. Each one of these alone is harmful. In combination they produce the suburb, which Charles Marohn at Strong Towns has shown is also financially insolvent over a full life cycle. The suburban pattern is not just psychologically bad. It cannot pay for itself.",
+        "anti_pattern_image_caption": "A car-centric stroad in an American suburb. Wide, fast, no eyes on the street.",
+        "anti_pattern_image_search_urls": [
+          "https://commons.wikimedia.org/w/index.php?search=american+suburb+sprawl+aerial&title=Special:MediaSearch&go=Go&type=image",
+          "https://unsplash.com/s/photos/suburb-aerial"
+        ]
+      },
+      {
+        "id": "neighborhood",
+        "rank": 2,
+        "title": "Neighborhood",
+        "intro": "The neighborhood is where the city becomes legible to a single person. It is the unit at which strangers slowly become familiar faces. If the city patterns are right but the neighborhood patterns are wrong, you live in a beautiful city as a stranger.",
+        "hero_image_caption": "A calm residential street with kids playing, neighbors sitting outside, and no fast-moving cars.",
+        "hero_image_search_urls": [
+          "https://commons.wikimedia.org/w/index.php?search=woonerf+netherlands&title=Special:MediaSearch&go=Go&type=image",
+          "https://unsplash.com/s/photos/european-street"
+        ],
+        "what_kills_it": "Cul-de-sacs and gated streets that prevent through-routes. Front-loaded garages that replace the porch with a blank door. HOAs that prohibit front-yard activity. Sidewalks that vanish or run only on one side. Speed limits set for cars rather than children. Any rule that says you cannot sit outside your house. The pattern killers are usually small individually and devastating in combination.",
+        "anti_pattern_image_caption": "A modern suburban cul-de-sac with garage doors facing the street and no porches, no people, no eyes.",
+        "anti_pattern_image_search_urls": [
+          "https://commons.wikimedia.org/w/index.php?search=suburban+cul-de-sac+garage&title=Special:MediaSearch&go=Go&type=image",
+          "https://unsplash.com/s/photos/suburban-cul-de-sac"
+        ]
+      },
+      {
+        "id": "home",
+        "rank": 3,
+        "title": "Home",
+        "intro": "The home is where flourishing either gets supported or undermined every day, every hour. The home patterns are about light, nature, transition, and the rooms where people actually live together rather than apart.",
+        "hero_image_caption": "A warm interior with light from two sides, a kitchen at the center, and a view of green through the window.",
+        "hero_image_search_urls": [
+          "https://commons.wikimedia.org/w/index.php?search=traditional+japanese+house+interior&title=Special:MediaSearch&go=Go&type=image",
+          "https://unsplash.com/s/photos/warm-home-interior"
+        ],
+        "what_kills_it": "Open plans without any small retreat. Single-sided light. Garages at the front. Sealed windows. Synthetic everything. Lawns that nobody uses. Kitchens designed as service areas. Television-oriented living rooms. The killer assumption underneath most of these is that the home is for resting from life rather than for living a life. A home built to recover from work will produce people who need to recover from their home.",
+        "anti_pattern_image_caption": "A generic suburban living room dominated by a large TV, no view of nature, single-sided artificial light.",
+        "anti_pattern_image_search_urls": [
+          "https://unsplash.com/s/photos/suburban-living-room-tv",
+          "https://commons.wikimedia.org/w/index.php?search=suburban+living+room&title=Special:MediaSearch&go=Go&type=image"
+        ]
+      }
+    ],
+    "patterns": [
+      {
+        "id": "fifteen-minute-life",
+        "slug": "fifteen-minute-life",
+        "scale": "city",
+        "rank": 1,
+        "name": "The Fifteen-Minute Life",
+        "essence": "Everything you need in a day should be reachable on foot.",
+        "flourishing_tags": ["community", "autonomy", "restoration"],
+        "description": "Most of what a person needs in a day, including work, food, school, healthcare, leisure, and friends, should be reachable in fifteen minutes by foot, bike, or transit. This is the foundational pattern. It decides whether a person's life is built on encounter or on the car.",
+        "example": {
+          "place": "Paris, France",
+          "specifics": "Under Anne Hidalgo, the Carlos Moreno framework became official city policy. Older examples include almost any Italian or Spanish historic center, where a piazza, a market, a school, and housing are stacked within a short walk."
+        },
+        "why_it_works": "Residents of walkable neighborhoods walk 35 to 45 more minutes per week than people in car-dependent areas, with measurable drops in obesity, diabetes, and cardiovascular disease. Walkable neighborhoods also produce 20 to 40 percent less transportation CO2 per resident. Demand for homes in walkable US neighborhoods outstrips supply by a factor of four or more.",
+        "what_kills_it": "Single-use zoning that separates housing from shops from offices. Parking minimums that force commercial buildings to be surrounded by asphalt. Big-box retail at the edge of town.",
+        "sources": ["moreno-2024", "gehl-cities-for-people", "wikipedia-15-minute-city"],
+        "image_caption": "A dense Paris street where you can see a bakery, a cafe, an apartment, and a school within a single frame.",
+        "image_alt": "A narrow Paris street lined with five-story buildings, shopfronts at street level, residents walking and biking.",
+        "image_search_urls": [
+          "https://commons.wikimedia.org/w/index.php?search=Paris+street+rue+commerce&title=Special:MediaSearch&go=Go&type=image",
+          "https://unsplash.com/s/photos/paris-neighborhood-street"
+        ],
+        "illustration_prompt": "Hand-drawn architectural sketch in the style of Christopher Alexander's A Pattern Language. Fine ink linework on warm cream paper. A simple plan-view of a neighborhood showing a person at the center, with concentric circles labeled '5 min', '10 min', '15 min'. Inside the circles, small icons of a school, a bakery, a park, a clinic, a workplace, and friends' homes. Loose, confident pen strokes. A faint terracotta wash on the 15-minute boundary. Hand-lettered title 'The Fifteen-Minute Life' at the top in a quiet serif. Calm composition. 4:3 aspect ratio. Page-from-a-notebook feel.",
+        "related_patterns": ["short-blocks", "mingled-mix", "transit-that-frees-you"]
+      },
+      {
+        "id": "park-threads-city",
+        "slug": "park-threads-city",
+        "scale": "city",
+        "rank": 2,
+        "name": "The Park That Threads The City",
+        "essence": "A green spine you cross on the way to other things.",
+        "flourishing_tags": ["nature", "community", "restoration"],
+        "description": "A continuous green spine that runs through the city, not as a destination at the edge but as a daily artery. People meet it on the way to other things. It is wide enough to be a real ecosystem, long enough to invite walking for its own sake, and connected enough that it never dead-ends.",
+        "example": {
+          "place": "Turia Gardens, Valencia, Spain",
+          "specifics": "A nine-kilometer linear park built in a drained riverbed that runs through the heart of the city. People bike to work through it, kids play in it, families gather in it on weekends. Olmsted's Emerald Necklace in Boston is the older American version."
+        },
+        "why_it_works": "Olmsted designed Central Park and the Emerald Necklace specifically as instruments of psychological restoration, building on the eighteenth-century insight that pastoral scenery soothes the mind. Modern research confirms that as little as five to twenty minutes of immersion in nature produces measurable improvements in mood and stress hormones. A linear park makes that exposure incidental rather than aspirational.",
+        "what_kills_it": "Parks at the edge of the city instead of through it. Highways that interrupt green spines. Parks that lack continuous bike or walking paths.",
+        "sources": ["olmsted-theory", "browning-14-patterns", "kaplan-attention-restoration"],
+        "image_caption": "Aerial or eye-level view of the Turia Gardens running through Valencia like a river of green.",
+        "image_alt": "A long winding linear park through a dense city, with mature trees, footpaths, and bridges crossing overhead.",
+        "image_search_urls": [
+          "https://commons.wikimedia.org/wiki/Category:Jard%C3%ADn_del_Turia",
+          "https://commons.wikimedia.org/w/index.php?search=Turia+Garden+Valencia&title=Special:MediaSearch&go=Go&type=image",
+          "https://unsplash.com/s/photos/turia-valencia"
+        ],
+        "illustration_prompt": "Hand-drawn architectural sketch, A Pattern Language style. Ink on warm cream paper. Plan view of a city with a long, sinuous green ribbon running through its center, branching slightly. Buildings on either side drawn as simple rectangles. A few small figures walking and biking along the ribbon. Faint moss-green wash on the park. Hand-lettered title 'The Park That Threads The City'. 4:3 aspect ratio.",
+        "related_patterns": ["green-belt", "neighborhood-hearth", "view-to-nature"]
+      },
+      {
+        "id": "green-belt",
+        "slug": "green-belt",
+        "scale": "city",
+        "rank": 3,
+        "name": "The Green Belt",
+        "essence": "A clean edge between the built world and the wild one.",
+        "flourishing_tags": ["nature", "restoration"],
+        "description": "A protected ring of farmland, forest, and open land around the city that cannot be developed. It gives the city an edge instead of letting it bleed into sprawl. Residents always know that walking or biking for a short time gets them out of the built world entirely.",
+        "example": {
+          "place": "London's Metropolitan Green Belt",
+          "specifics": "In place since 1947, protecting roughly 5,000 square kilometers around the city. Letchworth Garden City was the first deliberate built expression of Ebenezer Howard's idea. Boulder, Colorado, has a voter-approved open space program that protects the foothills."
+        },
+        "why_it_works": "Howard's original Garden City proposal in 1898 specified a green belt as one of six principles, with the belt acting as a buffer against sprawl, a reserve for agriculture, and a guarantee that residents always have nature within walking distance. The belt also forces density inward instead of outward, which is what makes the rest of the patterns possible.",
+        "what_kills_it": "Political pressure to build housing on the belt during housing crises. Death-by-a-thousand-cuts exemptions. Lack of formal protection.",
+        "sources": ["howard-garden-cities", "garden-city-movement"],
+        "image_caption": "An aerial view showing the sharp edge where a city ends and farmland or forest begins.",
+        "image_alt": "Aerial photograph of a city's outer edge meeting open green countryside, with a visible boundary.",
+        "image_search_urls": [
+          "https://commons.wikimedia.org/w/index.php?search=London+Green+Belt+aerial&title=Special:MediaSearch&go=Go&type=image",
+          "https://commons.wikimedia.org/w/index.php?search=Letchworth+aerial&title=Special:MediaSearch&go=Go&type=image",
+          "https://unsplash.com/s/photos/city-edge-countryside"
+        ],
+        "illustration_prompt": "Hand-drawn architectural sketch, A Pattern Language style. Ink on warm cream paper. Aerial plan view of a circular city with a clear ring of farmland and forest surrounding it. Inside the ring: dense buildings drawn as a textured cluster. Outside: scattered trees, fields with hatching marks for crops. A small road exits the city. Faint moss-green wash on the green belt ring. Hand-lettered title 'The Green Belt'. 4:3 aspect ratio.",
+        "related_patterns": ["park-threads-city", "fifteen-minute-life"]
+      },
+      {
+        "id": "short-blocks",
+        "slug": "short-blocks",
+        "scale": "city",
+        "rank": 4,
+        "name": "Short Blocks",
+        "essence": "Streets that turn often produce streets that live.",
+        "flourishing_tags": ["community", "sensory_richness", "autonomy"],
+        "description": "Streets should turn often. Short blocks multiply the number of routes between any two points, which means more chance encounters, more varied buildings to walk past, and more shopfronts that can survive because each one is on a corner. Long blocks make the city feel monotonous and force everyone onto the same arteries.",
+        "example": {
+          "place": "Greenwich Village, New York",
+          "specifics": "The medieval-era street grid produces blocks of about 250 feet. Most of central Barcelona, where Cerdà's plan kept blocks intentionally small. Almost any pre-automobile European or Latin American city."
+        },
+        "why_it_works": "Jane Jacobs argued that short blocks are one of four indispensable conditions for urban vitality, alongside mixed primary uses, mingled building ages, and sufficient density. A 2016 analysis of mobile phone data across British cities confirmed that places matching her four conditions show measurably more economic and social activity than those that do not.",
+        "what_kills_it": "Superblocks designed for cars. The American postwar habit of consolidating small blocks into single mega-developments. Strict frontage rules.",
+        "sources": ["jacobs-death-life", "marohn-strong-towns"],
+        "image_caption": "A street corner in Greenwich Village where two short blocks meet, with row houses, trees, and varied shopfronts.",
+        "image_alt": "A small intersection in Greenwich Village, NYC, with brownstones, a small shop, mature trees, and people walking.",
+        "image_search_urls": [
+          "https://commons.wikimedia.org/wiki/File:NYC_-_Greenwich_Village_-_Gay_Street.JPG",
+          "https://commons.wikimedia.org/wiki/Category:Greenwich_Village,_Manhattan",
+          "https://unsplash.com/s/photos/greenwich-village-street"
+        ],
+        "illustration_prompt": "Hand-drawn architectural sketch, A Pattern Language style. Plan-view comparison: on the left, a grid of small blocks with many intersections and dotted-line walking paths zigzagging through; on the right, a grid of huge blocks with one or two arterial paths and no variation. Hand-lettered title 'Short Blocks'. Faint terracotta wash on the corner shops in the small-block grid. Ink on warm cream paper. 4:3 aspect ratio.",
+        "related_patterns": ["mingled-mix", "eyes-on-the-street", "fifteen-minute-life"]
+      },
+      {
+        "id": "mingled-mix",
+        "slug": "mingled-mix",
+        "scale": "city",
+        "rank": 5,
+        "name": "The Mingled Mix",
+        "essence": "A street with a baker, a doctor, an apartment, and a school is a street that lives all day.",
+        "flourishing_tags": ["community", "sensory_richness"],
+        "description": "Housing, shops, workplaces, and civic buildings should be interlaced rather than zoned into separate districts. A street should have a baker, a doctor, an apartment, a school, a bar, and a workshop on it. The mix is what keeps the street alive at different hours and across different ages of residents.",
+        "example": {
+          "place": "Tokyo neighborhoods",
+          "specifics": "Shops occupy the ground floor of almost every block, and zoning is permissive about mixing residential and commercial. The historic centers of most Italian cities. The way Greenwich Village functioned in Jacobs's time and still partly does."
+        },
+        "why_it_works": "Jacobs's second condition for urban diversity is mixed primary uses, meaning a district draws people for at least two different reasons at different times of day. A street that empties out at 6 PM has no eyes on it at 9 PM. Mingled use is also the condition that makes third places economically viable, since they need both daytime workers and evening regulars to survive.",
+        "what_kills_it": "Euclidean zoning, which segregates uses by district. Office parks. Bedroom-community suburbs. Shopping malls that cluster commerce in one spot.",
+        "sources": ["jacobs-death-life", "oldenburg-third-place"],
+        "image_caption": "A Tokyo or Italian street where ground-floor shops, apartments above, and small workshops share the same block.",
+        "image_alt": "Street view of a city neighborhood with shops on the ground floor, apartment windows above, and signs of varied businesses.",
+        "image_search_urls": [
+          "https://commons.wikimedia.org/w/index.php?search=Tokyo+shotengai+street&title=Special:MediaSearch&go=Go&type=image",
+          "https://commons.wikimedia.org/w/index.php?search=Italian+street+mixed+use&title=Special:MediaSearch&go=Go&type=image",
+          "https://unsplash.com/s/photos/tokyo-shotengai"
+        ],
+        "illustration_prompt": "Hand-drawn architectural sketch, A Pattern Language style. Section view of a building showing apartments stacked above a baker, a small clinic, and a shoemaker. People entering and leaving. A small tree. Hand-lettered title 'The Mingled Mix'. Faint terracotta wash on the shop awnings. Ink on warm cream paper. 4:3 aspect ratio.",
+        "related_patterns": ["short-blocks", "eyes-on-the-street", "third-place"]
+      },
+      {
+        "id": "transit-that-frees-you",
+        "slug": "transit-that-frees-you",
+        "scale": "city",
+        "rank": 6,
+        "name": "Transit That Frees You From The Car",
+        "essence": "Frequency, not speed, is what makes a city walkable for everyone.",
+        "flourishing_tags": ["autonomy", "community"],
+        "description": "A transit system thick enough that a teenager, a non-driver, or an old person can live a full life inside it. Frequency matters more than speed. The pattern is not 'transit exists.' The pattern is 'you can leave your apartment at any moment and a train or tram comes within ten minutes.'",
+        "example": {
+          "place": "Vienna's U-Bahn and tram network",
+          "specifics": "Produces one of the highest transit mode shares in the developed world. The Tokyo metro. The Zürich tram system, where the schedule is so tight residents stop bothering to check it."
+        },
+        "why_it_works": "The mode share of any city is downstream of frequency and coverage, not of how much people are told to drive less. When transit is genuinely thick, the car becomes optional and children, the elderly, and non-drivers regain independent mobility. This is the structural prerequisite for Appleyard's findings on quiet streets to even be possible.",
+        "what_kills_it": "Hourly service. Park-and-ride suburban transit that requires a car to reach the train. Underfunded bus networks. Coverage gaps in working-class neighborhoods.",
+        "sources": ["gehl-cities-for-people", "appleyard-livable-streets"],
+        "image_caption": "A Vienna or Zurich tram pulling up at a stop with people boarding and a city street alive around it.",
+        "image_alt": "A modern tram on a city street with passengers boarding, surrounded by trees and pedestrians.",
+        "image_search_urls": [
+          "https://commons.wikimedia.org/w/index.php?search=Vienna+tram+street&title=Special:MediaSearch&go=Go&type=image",
+          "https://commons.wikimedia.org/w/index.php?search=Zurich+tram&title=Special:MediaSearch&go=Go&type=image",
+          "https://unsplash.com/s/photos/vienna-tram"
+        ],
+        "illustration_prompt": "Hand-drawn architectural sketch, A Pattern Language style. Plan view of a city with a web of tram and metro lines, each marked with small icons at frequent intervals. A few figures waiting at a stop. A child walks alone toward a tram, suggesting independent mobility. Hand-lettered title 'Transit That Frees You'. Faint moss-green wash on park stops. Ink on warm cream paper. 4:3 aspect ratio.",
+        "related_patterns": ["fifteen-minute-life", "calm-street"]
+      },
+      {
+        "id": "eyes-on-the-street",
+        "slug": "eyes-on-the-street",
+        "scale": "neighborhood",
+        "rank": 1,
+        "name": "Eyes On The Street",
+        "essence": "Safety comes from windows and stoops, not cameras.",
+        "flourishing_tags": ["community", "safety"],
+        "description": "Buildings should face the street with real windows, real doors, and real porches or stoops. People inside should be casually aware of what is happening outside, and people outside should feel watched by friendly eyes, not blank facades. This is the pattern that makes a street feel safe without needing surveillance.",
+        "example": {
+          "place": "Brownstone Brooklyn",
+          "specifics": "Stoops put residents at eye level with passersby. Amsterdam's canal houses, where ground-floor windows have no curtains and residents accept being seen. Any traditional Mediterranean village where elders sit on chairs in front of their door in the evening."
+        },
+        "why_it_works": "Jane Jacobs's 'eyes on the street' was her name for the way casual surveillance by ordinary residents and shopkeepers produces public safety more reliably than police. The pattern depends on the building meeting the street with transparency, on people having reasons to look out, and on the street being interesting enough to look at.",
+        "what_kills_it": "Tinted glass facades. Front-loaded garages. Walls and gates. Apartment lobbies that face inward instead of outward. Towers separated from the street by plazas no one uses.",
+        "sources": ["jacobs-death-life"],
+        "image_caption": "A Brooklyn brownstone block with stoops, windows, and residents sitting outside on a summer evening.",
+        "image_alt": "A row of brownstones in Brooklyn with stoops, residents talking, and the street alive with people.",
+        "image_search_urls": [
+          "https://commons.wikimedia.org/w/index.php?search=Brooklyn+brownstone+stoop&title=Special:MediaSearch&go=Go&type=image",
+          "https://commons.wikimedia.org/w/index.php?search=Amsterdam+canal+house&title=Special:MediaSearch&go=Go&type=image",
+          "https://unsplash.com/s/photos/brooklyn-brownstone"
+        ],
+        "illustration_prompt": "Hand-drawn architectural sketch, A Pattern Language style. Section view of a row house with the front facade transparent: ground floor showing a person reading by the window, second floor with another figure looking out. On the street below, a child walks past, a dog sniffs a tree. Dotted lines from windows to street suggest the gaze. Hand-lettered title 'Eyes On The Street'. Faint terracotta wash on the warm-lit windows. Ink on warm cream paper. 4:3 aspect ratio.",
+        "related_patterns": ["threshold", "calm-street", "edge-public-room"]
+      },
+      {
+        "id": "calm-street",
+        "slug": "calm-street",
+        "scale": "neighborhood",
+        "rank": 2,
+        "name": "The Calm Street",
+        "essence": "When traffic falls, friendships rise.",
+        "flourishing_tags": ["community", "autonomy", "safety"],
+        "description": "A residential street should carry few cars and the ones that come should move slowly. Children should be able to play in it. Neighbors should be able to talk across it. The street is a room, not a corridor for vehicles.",
+        "example": {
+          "place": "The Dutch woonerf",
+          "specifics": "Codified into national street design standards in 1976. Today around two million Dutch people live in over six thousand woonerven. The traffic-calmed streets of Vauban in Freiburg, Germany. Play streets in London and New York."
+        },
+        "why_it_works": "Donald Appleyard's 1969 San Francisco study compared three otherwise-similar streets at different traffic volumes. Residents of the light-traffic street had three more friends and twice as many acquaintances as residents of the heavy-traffic street. As traffic rose, the space people considered home territory shrank. Dutch woonerf research shows roughly 50 percent fewer injury accidents, and one UK home-zone study found 82 percent of residents reporting more child play and new friendships.",
+        "what_kills_it": "Through-streets used as commuter shortcuts. Wide lanes that encourage speeding. Curbs and lane markings that put pedestrians in their place.",
+        "sources": ["appleyard-livable-streets", "woonerf-research"],
+        "image_caption": "A Dutch woonerf with kids playing, cars parked at angles, and adults talking across a brick-paved street with no curbs.",
+        "image_alt": "A residential Dutch street with no curbs, brick paving, trees, planters, and children playing.",
+        "image_search_urls": [
+          "https://commons.wikimedia.org/wiki/Category:Woonerven",
+          "https://commons.wikimedia.org/w/index.php?search=woonerf&title=Special:MediaSearch&go=Go&type=image",
+          "https://unsplash.com/s/photos/dutch-residential-street"
+        ],
+        "illustration_prompt": "Hand-drawn architectural sketch, A Pattern Language style. Plan view of a woonerf street: no curbs, brick paving suggested with cross-hatching, planters and trees scattered to slow cars, two children playing with a ball, a few adults sitting on a bench, one car moving slowly. Hand-lettered title 'The Calm Street'. Faint moss-green wash on the planters. Ink on warm cream paper. 4:3 aspect ratio.",
+        "related_patterns": ["eyes-on-the-street", "transit-that-frees-you", "shared-courtyard"]
+      },
+      {
+        "id": "third-place",
+        "slug": "third-place",
+        "scale": "neighborhood",
+        "rank": 3,
+        "name": "The Third Place",
+        "essence": "A place that is not home and not work, where conversation is the main activity.",
+        "flourishing_tags": ["community", "sensory_richness"],
+        "description": "A walkable spot that is not home and not work, where people show up without an invitation and conversation is the main activity. The cafe, the pub, the barber, the bookstore with chairs. It has regulars but welcomes strangers, costs little, and stays open long enough that someone always seems to be there.",
+        "example": {
+          "place": "The Viennese coffee house",
+          "specifics": "Cafe Central, Cafe Landtmann, and others where writers, students, and locals have shared marble tables for over a century. The Parisian neighborhood cafe. The Italian morning bar. Public libraries in good neighborhoods."
+        },
+        "why_it_works": "Ray Oldenburg argued in The Great Good Place that informal public gathering places are infrastructure for civic and democratic life, not just leisure. He identified eight characteristics: neutral ground, leveler of social class, conversation as main activity, accessibility, regulars, low profile, playful mood, and a home away from home.",
+        "what_kills_it": "High rents that push out independent cafes. Loud music that makes conversation impossible. Wi-Fi and laptops that turn cafes into co-working spaces. Chains optimized for transaction speed.",
+        "sources": ["oldenburg-third-place"],
+        "image_caption": "Interior of a Viennese coffee house with marble tables, Thonet chairs, newspapers on racks, regulars in conversation.",
+        "image_alt": "A traditional Viennese coffee house interior with high ceilings, marble tables, and small groups of people talking.",
+        "image_search_urls": [
+          "https://commons.wikimedia.org/wiki/Category:Caf%C3%A9_Central_(Vienna)",
+          "https://commons.wikimedia.org/wiki/Category:Caf%C3%A9_Landtmann",
+          "https://commons.wikimedia.org/w/index.php?search=Viennese+coffee+house+interior&title=Special:MediaSearch&go=Go&type=image",
+          "https://unsplash.com/s/photos/vienna-coffee-house"
+        ],
+        "illustration_prompt": "Hand-drawn architectural sketch, A Pattern Language style. Interior elevation of a cafe: small round marble tables, bentwood chairs, a long bar, a newspaper rack, two people in conversation at one table, a single person reading at another. A door with a bell. Hand-lettered title 'The Third Place'. Faint terracotta wash on the warm interior. Ink on warm cream paper. 4:3 aspect ratio.",
+        "related_patterns": ["mingled-mix", "edge-public-room", "neighborhood-hearth"]
+      },
+      {
+        "id": "shared-courtyard",
+        "slug": "shared-courtyard",
+        "scale": "neighborhood",
+        "rank": 4,
+        "name": "The Shared Courtyard",
+        "essence": "A common space everyone passes through on the way home.",
+        "flourishing_tags": ["community", "autonomy", "nature"],
+        "description": "A cluster of homes arranged around a shared outdoor space that everyone must pass through to reach their front door. The courtyard becomes the default meeting place. Kids play there. Adults run into each other there. The pattern works at scales from six homes (pocket neighborhood) to thirty (cohousing).",
+        "example": {
+          "place": "Ross Chapin's pocket neighborhoods, Pacific Northwest",
+          "specifics": "Dutch hofjes from the fifteenth century. Cottage courtyards of Southern California in the early twentieth century. Almost any traditional Mediterranean or North African home scaled up to the cluster."
+        },
+        "why_it_works": "Ross Chapin identifies six to ten households as a 'scale of sociability' where neighbors naturally relate during the comings and goings of daily life. Cohousing communities typically expand this to twenty to thirty households around a common house. The courtyard pattern works because it makes encounter incidental rather than scheduled.",
+        "what_kills_it": "Internal corridors that mean residents never see each other. Garages that bypass the shared space entirely. Privacy fencing that breaks the courtyard into private yards.",
+        "sources": ["chapin-pocket-neighborhoods", "cohousing-research", "alexander-pattern-language"],
+        "image_caption": "A pocket neighborhood with eight cottages around a shared green, kids playing, gardens overflowing.",
+        "image_alt": "A grouping of small homes around a shared lawn or garden with footpaths leading to each front door.",
+        "image_search_urls": [
+          "https://rosschapin.com/projects/pocket-neighborhoods/",
+          "https://commons.wikimedia.org/w/index.php?search=Dutch+hofje&title=Special:MediaSearch&go=Go&type=image",
+          "https://commons.wikimedia.org/w/index.php?search=pocket+neighborhood&title=Special:MediaSearch&go=Go&type=image",
+          "https://unsplash.com/s/photos/cottage-courtyard"
+        ],
+        "illustration_prompt": "Hand-drawn architectural sketch, A Pattern Language style. Plan view of eight small homes arranged around a shared courtyard with a tree, a bench, and footpaths to each front door. Two children playing in the center. A neighbor watering plants. Hand-lettered title 'The Shared Courtyard'. Faint moss-green wash on the courtyard grass. Ink on warm cream paper. 4:3 aspect ratio.",
+        "related_patterns": ["threshold", "outdoor-room", "calm-street"]
+      },
+      {
+        "id": "edge-public-room",
+        "slug": "edge-public-room",
+        "scale": "neighborhood",
+        "rank": 5,
+        "name": "The Edge As Public Room",
+        "essence": "The space between a building and a sidewalk is itself a place.",
+        "flourishing_tags": ["community", "sensory_richness"],
+        "description": "The transition between a building and the public sidewalk is itself a usable space. A few feet of soft edge, a stoop, a low wall, a planter, an awning, a bench. People stop in this zone. Without it, the building is a wall and the sidewalk is a corridor.",
+        "example": {
+          "place": "Copenhagen pedestrian streets after Gehl's interventions",
+          "specifics": "Cafes pushed out into the sidewalk and seating multiplied. The stoops of Brooklyn. The arcades of Bologna. The benches outside Japanese shotengai shops."
+        },
+        "why_it_works": "Jan Gehl's measurements in Copenhagen and Melbourne showed that human activity grows nonlinearly when the building edge becomes inhabitable rather than blank. Melbourne saw a 71 percent increase in lingering public space and a 98 percent increase in pedestrian traffic after edge-focused interventions.",
+        "what_kills_it": "Setback rules that require buildings to be pulled back from the sidewalk. Blank facades. Storefronts that prohibit outdoor seating. Anti-loitering enforcement.",
+        "sources": ["gehl-life-between-buildings", "gehl-cities-for-people"],
+        "image_caption": "A Copenhagen sidewalk where cafe tables, planters, and a few chairs make the building edge an extension of the street.",
+        "image_alt": "A pedestrian street with cafe seating, planters, and people lingering in the soft zone between buildings and sidewalk.",
+        "image_search_urls": [
+          "https://commons.wikimedia.org/w/index.php?search=Stroget+Copenhagen+cafe&title=Special:MediaSearch&go=Go&type=image",
+          "https://commons.wikimedia.org/w/index.php?search=Bologna+arcade&title=Special:MediaSearch&go=Go&type=image",
+          "https://unsplash.com/s/photos/copenhagen-cafe-street"
+        ],
+        "illustration_prompt": "Hand-drawn architectural sketch, A Pattern Language style. Section view of a building meeting a sidewalk: a few cafe chairs and tables, a planter with herbs, an awning, two figures sitting and reading. The sidewalk beyond shows pedestrians slowing as they pass. Hand-lettered title 'The Edge As Public Room'. Faint terracotta wash on the awning. Ink on warm cream paper. 4:3 aspect ratio.",
+        "related_patterns": ["eyes-on-the-street", "third-place", "threshold"]
+      },
+      {
+        "id": "neighborhood-hearth",
+        "slug": "neighborhood-hearth",
+        "scale": "neighborhood",
+        "rank": 6,
+        "name": "The Neighborhood Hearth",
+        "essence": "Every neighborhood needs one place that answers the question 'where in the neighborhood?'",
+        "flourishing_tags": ["community", "nature", "sensory_richness"],
+        "description": "Every neighborhood has one named place that functions as its symbolic center. A small plaza, a fountain, a beloved tree, a library, a market. It is the answer to 'where in the neighborhood?' Without this, a neighborhood has no story.",
+        "example": {
+          "place": "The piazza of an Italian town",
+          "specifics": "The neighborhood elementary school in a New England town. The corner pub that everyone refers to by name. Hobbiton's central pond, the imaginative reference point for this project."
+        },
+        "why_it_works": "Christopher Alexander includes related patterns under names like 'Activity Pockets,' 'Small Public Squares,' and 'Identifiable Neighborhood' in A Pattern Language, arguing that places without a felt center fail to register as places. The hearth is also where collective life concentrates during moments that matter, which is why people light candles or place flowers there after tragedies.",
+        "what_kills_it": "Neighborhoods designed without a center. Plazas too large to feel intimate (Alexander recommends no more than 70 feet across). Hearths replaced by parking lots.",
+        "sources": ["alexander-pattern-language"],
+        "image_caption": "A small Italian piazza with a fountain at its center, people sitting, kids playing, a cafe spilling outward.",
+        "image_alt": "A small intimate piazza with a fountain, surrounded by warm-stone buildings, people gathered in the late afternoon.",
+        "image_search_urls": [
+          "https://commons.wikimedia.org/w/index.php?search=Italian+piazza+fountain+small&title=Special:MediaSearch&go=Go&type=image",
+          "https://commons.wikimedia.org/w/index.php?search=Piazza+Santa+Maria+Trastevere&title=Special:MediaSearch&go=Go&type=image",
+          "https://unsplash.com/s/photos/italian-piazza"
+        ],
+        "illustration_prompt": "Hand-drawn architectural sketch, A Pattern Language style. Plan view of a small piazza with a fountain at its center, four buildings around it (a cafe, a small church, two houses), a tree, a bench, several small figures seated and standing. Hand-lettered title 'The Neighborhood Hearth'. Faint terracotta wash on the buildings. Ink on warm cream paper. 4:3 aspect ratio.",
+        "related_patterns": ["third-place", "edge-public-room", "park-threads-city"]
+      },
+      {
+        "id": "light-two-sides",
+        "slug": "light-two-sides",
+        "scale": "home",
+        "rank": 1,
+        "name": "Light From Two Sides",
+        "essence": "Every room people use should have windows on at least two walls.",
+        "flourishing_tags": ["restoration", "sensory_richness"],
+        "description": "Every room used for waking life should have windows on at least two walls. Single-sided light produces harsh contrast and a flat, uninviting room. Light from two sides reveals shape, mood, and the time of day, and makes the room feel alive.",
+        "example": {
+          "place": "Traditional Japanese rooms with shoji on multiple sides",
+          "specifics": "Corner rooms in any well-designed apartment building. Almost every room Alexander photographed in A Pattern Language as a good example."
+        },
+        "why_it_works": "Alexander argued that 'Light On Two Sides Of Every Room' is one of the most reliable predictors of which rooms people actually want to be in. A 2021 crossover study of residents in apartments with optimized daylight access showed measurable improvements in circadian alignment, earlier sleep onset by 22 minutes, and higher sleep regularity. The biophilic design literature identifies dynamic and diffuse light as one of the strongest predictors of mood and cognitive performance indoors.",
+        "what_kills_it": "Deep-plan apartment buildings where most rooms have one external wall. Open-plan layouts that lump the dark interior into a single un-windowed zone. Window placement governed by structural convenience instead of how the room will be lived in.",
+        "sources": ["alexander-pattern-language", "browning-14-patterns", "mishra-2021-daylight"],
+        "image_caption": "A warm interior room with light coming through windows on two adjacent walls, soft shadows on wood floors.",
+        "image_alt": "A corner room with two large windows on adjacent walls, soft daylight, simple furniture, a sense of warmth.",
+        "image_search_urls": [
+          "https://commons.wikimedia.org/w/index.php?search=corner+room+natural+light+windows&title=Special:MediaSearch&go=Go&type=image",
+          "https://unsplash.com/s/photos/two-sided-window-light",
+          "https://unsplash.com/s/photos/japanese-room-light"
+        ],
+        "illustration_prompt": "Hand-drawn architectural sketch, A Pattern Language style. Section view of a room with two large windows on adjacent walls. Light rays drawn in faint pencil radiating into the room from both windows. A simple chair, a table, a person reading in the soft cross-light. Hand-lettered title 'Light From Two Sides'. Faint terracotta wash on the window frames. Ink on warm cream paper. 4:3 aspect ratio.",
+        "related_patterns": ["view-to-nature", "hidden-retreat", "natural-materials"]
+      },
+      {
+        "id": "view-to-nature",
+        "slug": "view-to-nature",
+        "scale": "home",
+        "rank": 2,
+        "name": "The View To Nature",
+        "essence": "From the rooms you use most, you should see something living.",
+        "flourishing_tags": ["nature", "restoration"],
+        "description": "From the rooms people spend the most time in, there should be a view of something living. A tree, a garden, a planted courtyard, water, sky with branches in it. Not a wall, not a parking lot, not another window with curtains drawn.",
+        "example": {
+          "place": "A Moroccan riad",
+          "specifics": "A home built entirely around an interior planted courtyard. Traditional Japanese houses with the room-to-garden relationship as the design point. Frank Lloyd Wright's Fallingwater, the extreme case."
+        },
+        "why_it_works": "Roger Ulrich's 1984 hospital study found that surgical patients with a window view of trees recovered faster, used less pain medication, and were discharged sooner than patients whose window faced a brick wall. Office workers with natural window views show 39 percent faster heart rate recovery from stress. Browning et al. classify 'Visual Connection With Nature' as one of the strongest biophilic patterns, with effects measurable in as little as five minutes.",
+        "what_kills_it": "Windows facing parking lots, walls, or other windows. Frosted glass for 'privacy' that erases the view. Apartment buildings where high floors look only at sky.",
+        "sources": ["ulrich-1984", "browning-14-patterns", "kaplan-attention-restoration"],
+        "image_caption": "A window with a view of green foliage and dappled light coming through.",
+        "image_alt": "A window framing a view of trees, branches, and sky, with soft natural light filling the room.",
+        "image_search_urls": [
+          "https://commons.wikimedia.org/w/index.php?search=Moroccan+riad+courtyard&title=Special:MediaSearch&go=Go&type=image",
+          "https://commons.wikimedia.org/w/index.php?search=window+view+garden+japanese&title=Special:MediaSearch&go=Go&type=image",
+          "https://unsplash.com/s/photos/window-view-trees"
+        ],
+        "illustration_prompt": "Hand-drawn architectural sketch, A Pattern Language style. Interior view of a window framing a tree outside, with branches drawn in detail and leaves suggested by quick strokes. A small figure sits in a chair facing the window. Hand-lettered title 'The View To Nature'. Faint moss-green wash on the foliage. Ink on warm cream paper. 4:3 aspect ratio.",
+        "related_patterns": ["light-two-sides", "outdoor-room", "park-threads-city"]
+      },
+      {
+        "id": "threshold",
+        "slug": "threshold",
+        "scale": "home",
+        "rank": 3,
+        "name": "The Threshold",
+        "essence": "A home needs a real in-between space at the front.",
+        "flourishing_tags": ["community", "sensory_richness", "restoration"],
+        "description": "There should be a real in-between space at the front of the home. A porch, a stoop, a covered entry, a small front garden with a gate. It mediates between the public street and the private interior, lets a resident sit in semi-public, and gives the home a face.",
+        "example": {
+          "place": "The wide American front porch of pre-1940 housing",
+          "specifics": "The Japanese genkan, the recessed entry where shoes come off. The Italian or Spanish gated patio. The Dutch stoep, the literal origin of the English word 'stoop.'"
+        },
+        "why_it_works": "Alexander's 'Entrance Transition' pattern argues that without a real threshold, the home loses its sense of being a sanctuary, and the street loses its eyes. The porch was the device that historically made American small towns work: simultaneously private space (the resident's chair) and public space (the resident waving at passersby). Front-loaded garages destroyed this in one generation.",
+        "what_kills_it": "Front-loaded garage doors that replace porches. Doors that open directly to the sidewalk with no buffer. HOAs that prohibit front-yard sitting.",
+        "sources": ["alexander-pattern-language", "jacobs-death-life"],
+        "image_caption": "An old American front porch with two rocking chairs, a planter, and a screen door, golden hour light.",
+        "image_alt": "A wide wooden porch on an old American house with chairs, flowering plants, and warm afternoon light.",
+        "image_search_urls": [
+          "https://commons.wikimedia.org/w/index.php?search=American+front+porch+rocking+chair&title=Special:MediaSearch&go=Go&type=image",
+          "https://commons.wikimedia.org/w/index.php?search=Japanese+genkan&title=Special:MediaSearch&go=Go&type=image",
+          "https://unsplash.com/s/photos/front-porch"
+        ],
+        "illustration_prompt": "Hand-drawn architectural sketch, A Pattern Language style. Section view of a home entry: a few steps up to a covered porch with two rocking chairs and a small plant, then a door into the home. A person sits on one chair waving at a figure on the sidewalk below. Hand-lettered title 'The Threshold'. Faint terracotta wash on the porch roof. Ink on warm cream paper. 4:3 aspect ratio.",
+        "related_patterns": ["eyes-on-the-street", "edge-public-room", "shared-courtyard"]
+      },
+      {
+        "id": "kitchen-as-center",
+        "slug": "kitchen-as-center",
+        "scale": "home",
+        "rank": 4,
+        "name": "The Kitchen As Center",
+        "essence": "The kitchen is the social heart of the home, not a service closet.",
+        "flourishing_tags": ["community", "sensory_richness"],
+        "description": "The kitchen should be the social heart of the home, not a service closet at the back. It should open into the place where people gather, have room for someone to sit while another cooks, and be the room a guest is welcomed into first.",
+        "example": {
+          "place": "The Italian cucina",
+          "specifics": "The family table is in the kitchen and meals last hours. The Scandinavian open-plan kitchen-dining-living configuration. Most pre-industrial homes anywhere, where the hearth and the cooking and the social life all happened in one room."
+        },
+        "why_it_works": "Alexander's 'Farmhouse Kitchen' pattern argues that the modern separation of cooking from living was a mid-twentieth-century mistake driven by status anxiety, not by how families actually want to live. When the kitchen reopens to the rest of the home, cooking becomes social, children stay close to the work of feeding the household, and guests feel welcomed into the life of the family.",
+        "what_kills_it": "Galley kitchens stuck at the back of the home. Formal dining rooms separated from cooking. Kitchens designed for show, not for cooking.",
+        "sources": ["alexander-pattern-language"],
+        "image_caption": "A warm kitchen with a wooden table at the center, copper pans, herbs on the sill, someone cooking while another sits.",
+        "image_alt": "A welcoming kitchen with a central wooden table, natural materials, and signs of an in-progress meal.",
+        "image_search_urls": [
+          "https://commons.wikimedia.org/w/index.php?search=farmhouse+kitchen+table+wooden&title=Special:MediaSearch&go=Go&type=image",
+          "https://commons.wikimedia.org/w/index.php?search=Italian+cucina+kitchen&title=Special:MediaSearch&go=Go&type=image",
+          "https://unsplash.com/s/photos/farmhouse-kitchen"
+        ],
+        "illustration_prompt": "Hand-drawn architectural sketch, A Pattern Language style. Plan view of a kitchen with a large central wooden table, a cooking area along one wall, a sitting bench against another, hanging copper pans, a window over the sink with a view of green. Two figures: one cooking, one seated at the table. Hand-lettered title 'The Kitchen As Center'. Faint terracotta wash on the copper. Ink on warm cream paper. 4:3 aspect ratio.",
+        "related_patterns": ["light-two-sides", "natural-materials", "hidden-retreat"]
+      },
+      {
+        "id": "natural-materials",
+        "slug": "natural-materials",
+        "scale": "home",
+        "rank": 5,
+        "name": "Natural Materials You Can Touch",
+        "essence": "Materials that age, breathe, and reward touch.",
+        "flourishing_tags": ["sensory_richness", "nature", "restoration"],
+        "description": "Surfaces in the home should be made of materials that age, breathe, and reward touch. Wood, stone, plaster, wool, clay. Plastic, vinyl, MDF, and synthetic carpet do not age, do not absorb sound the same way, and produce sensory poverty.",
+        "example": {
+          "place": "Traditional Japanese homes with tatami, wood, paper, and plaster",
+          "specifics": "Mediterranean stone and lime-plaster construction. Scandinavian wood interiors. Adobe homes of the American Southwest."
+        },
+        "why_it_works": "Browning et al. identify 'Material Connection With Nature' as a distinct biophilic pattern, with measurable effects on stress reduction and creativity. Natural materials patina with use, which means the home becomes more itself over time rather than degrading. Aging gracefully signals that the place is permanent and yours, which is a quiet but important psychological cue.",
+        "what_kills_it": "Vinyl plank flooring made to look like wood. Synthetic carpet. MDF furniture. Polyester upholstery. Spray-foam ceilings. All materials that get worse with age and cannot be repaired.",
+        "sources": ["browning-14-patterns", "vernacular-architecture"],
+        "image_caption": "A close-up of an aged wooden floor with a wool rug, a plaster wall, and warm afternoon light raking across the texture.",
+        "image_alt": "A detail of natural materials in a home: warm wood, woven wool, soft plaster, all showing age and texture.",
+        "image_search_urls": [
+          "https://commons.wikimedia.org/w/index.php?search=tatami+wood+plaster+interior&title=Special:MediaSearch&go=Go&type=image",
+          "https://unsplash.com/s/photos/natural-materials-interior",
+          "https://unsplash.com/s/photos/wood-plaster-wall"
+        ],
+        "illustration_prompt": "Hand-drawn architectural sketch, A Pattern Language style. Close-up section view showing four material layers: wooden floorboards, a wool rug, a plaster wall, a wooden beam overhead. Detailed grain and texture marks. A hand reaching to touch the wall. Hand-lettered title 'Natural Materials'. Faint terracotta wash on the wood. Ink on warm cream paper. 4:3 aspect ratio.",
+        "related_patterns": ["view-to-nature", "light-two-sides", "hidden-retreat"]
+      },
+      {
+        "id": "hidden-retreat",
+        "slug": "hidden-retreat",
+        "scale": "home",
+        "rank": 6,
+        "name": "The Hidden Retreat",
+        "essence": "Every home needs a small, enclosed place to disappear into.",
+        "flourishing_tags": ["restoration", "autonomy"],
+        "description": "Every home should have at least one small, enclosed, low-ceiling, somewhat hidden space where a person can be alone, read, nap, or hide. A window seat, an alcove, a nook under a stairwell, a small loft.",
+        "example": {
+          "place": "Window seats in Victorian houses",
+          "specifics": "The reading nooks of Frank Lloyd Wright's prairie homes. Built-in benches by fireplaces in Scandinavian cabins. The traditional Japanese tokonoma alcove."
+        },
+        "why_it_works": "Alexander's 'Window Place' pattern argues that the human need for prospect (looking out) and refuge (being enclosed) is a single primary need that good homes always honor. Biophilic design research formalizes this as 'Prospect' and 'Refuge,' two of the fourteen patterns, with consistent evidence that spaces offering both at once reduce stress and produce lingering.",
+        "what_kills_it": "Open plans without any small enclosed space. Tall ceilings everywhere with no compression. The assumption that more square footage equals a better home.",
+        "sources": ["alexander-pattern-language", "browning-14-patterns", "appleton-prospect-refuge"],
+        "image_caption": "A built-in window seat with a cushion, a book, and a view of green, the rest of the home glimpsed beyond.",
+        "image_alt": "A cozy window seat with cushions, books, and natural light, set into the wall of a home.",
+        "image_search_urls": [
+          "https://commons.wikimedia.org/w/index.php?search=window+seat+nook+reading&title=Special:MediaSearch&go=Go&type=image",
+          "https://unsplash.com/s/photos/window-seat-reading-nook",
+          "https://unsplash.com/s/photos/cozy-reading-nook"
+        ],
+        "illustration_prompt": "Hand-drawn architectural sketch, A Pattern Language style. Section view of a window seat built into a thick wall: a cushion, a small bookshelf to one side, a window with a view of branches. A figure curled up reading. Hand-lettered title 'The Hidden Retreat'. Faint terracotta wash on the cushion. Ink on warm cream paper. 4:3 aspect ratio.",
+        "related_patterns": ["light-two-sides", "view-to-nature", "natural-materials"]
+      },
+      {
+        "id": "outdoor-room",
+        "slug": "outdoor-room",
+        "scale": "home",
+        "rank": 7,
+        "name": "The Outdoor Room",
+        "essence": "Every home needs outdoor space that functions as a room, not a lawn.",
+        "flourishing_tags": ["nature", "community", "restoration"],
+        "description": "Every home should have an outdoor space that functions as a room, not as a lawn. Defined edges, a partial canopy, a place to sit, plants close enough to touch. A balcony, a small terrace, a walled garden, a verandah. The point is not size. The point is whether the space invites a person to actually stay.",
+        "example": {
+          "place": "The Japanese engawa",
+          "specifics": "The wooden verandah between interior and garden. The Mediterranean walled garden, often planted with citrus and herbs. The Mexican patio. The Australian back verandah. Almost any rooftop terrace in the Mediterranean."
+        },
+        "why_it_works": "Alexander's 'Outdoor Room' pattern argues that an undefined yard does not get used, no matter how large it is, while a small enclosed outdoor space gets used constantly. The pattern compounds with biophilic patterns of nature contact and with the threshold pattern. It is also the part of the home most directly responsible for daily contact with weather, plants, and sky.",
+        "what_kills_it": "Large flat lawns with no edges, no shade, and no seating. Decks with no plants. Balconies too narrow to sit on.",
+        "sources": ["alexander-pattern-language", "browning-14-patterns"],
+        "image_caption": "A Japanese engawa with a sliding door open to a small garden, a cushion, and a low table.",
+        "image_alt": "A traditional Japanese wooden verandah with sliding paper doors open to a small garden, a low table, a cushion.",
+        "image_search_urls": [
+          "https://commons.wikimedia.org/wiki/Category:Engawa",
+          "https://commons.wikimedia.org/w/index.php?search=Mediterranean+walled+garden&title=Special:MediaSearch&go=Go&type=image",
+          "https://unsplash.com/s/photos/engawa-japanese",
+          "https://unsplash.com/s/photos/walled-garden-mediterranean"
+        ],
+        "illustration_prompt": "Hand-drawn architectural sketch, A Pattern Language style. Section view of an engawa: wooden verandah floor under a sloping tile roof, sliding shoji door, a low table with a teacup, a cushion. Beyond, a small garden with a single tree and a stone lantern. Hand-lettered title 'The Outdoor Room'. Faint moss-green wash on the garden. Ink on warm cream paper. 4:3 aspect ratio.",
+        "related_patterns": ["threshold", "view-to-nature", "shared-courtyard"]
+      }
+    ],
+    "future_images": [
+      {
+        "id": "integrated-village",
+        "title": "The Integrated Village",
+        "subtitle": "The Hobbiton-spirit north star",
+        "description": "A vision of a place that lives by all 21 patterns at once.",
+        "prompt": "A small village of roughly two hundred homes nestled into a green valley, seen from a low hill at golden hour. A central pond reflects the sky, ringed by stone paths and benches where families gather. Homes are clustered in groups of six to ten around small courtyards, each with steep planted roofs, wood and lime-plaster walls, and large windows facing the courtyard. Footpaths and bike paths thread between the clusters. No visible cars. Old fruit trees grow between buildings. A bell tower and a covered market stand near the pond. Beyond the village, an unbroken green belt of forest and farmland. The atmosphere is alive, gentle, lived-in, slightly Mediterranean, slightly Japanese, slightly Tolkien. Long shadows, warm light, distant figures of children walking home unaccompanied."
+      },
+      {
+        "id": "city-scale",
+        "title": "The City Scale",
+        "subtitle": "What the city patterns produce when honored at once",
+        "description": "An aerial vision of a city built around the 15-minute life, a threading park, and a green belt.",
+        "prompt": "An aerial view of a medium-sized European-style city at dawn. A long linear park threads through the entire center of the city, following a former river bed, planted with mature trees and broken by ponds and gathering plazas. The city is dense but low-rise, no building above eight stories, all with planted roofs and balconies. Trams move silently through narrow streets. Around the entire city, a visible green belt of farmland and forest forms a clean edge to the built world. Bike paths radiate outward from the center. No highways, no parking lots. The light is soft, the air is clear, the streets are full of people moving on foot. Cinematic, photorealistic, gentle palette of greens, terracotta, warm stone."
+      },
+      {
+        "id": "neighborhood-scale",
+        "title": "The Neighborhood Scale",
+        "subtitle": "What the neighborhood patterns produce when honored at once",
+        "description": "A street-level view of a residential block built around eyes on the street, the calm street, and the neighborhood hearth.",
+        "prompt": "A residential street at human scale, three stories tall on both sides, viewed at eye level on a late spring afternoon. Buildings of mixed age and color line the street, with shopfronts at the ground level (a baker, a small grocer, a cafe), apartments above, and a school at the end of the street with its bell visible. The street itself is a woonerf: cobblestones, no curbs, planters and benches in the middle, cars moving at walking pace if at all. Children ride bikes unaccompanied. Elders sit on benches outside their doors. Cafe tables spill onto the sidewalk. A small plaza in the middle distance has a fountain and a single old plane tree. The mood is unhurried, warm, social, photographed in natural light, gentle film grain."
+      },
+      {
+        "id": "home-exterior",
+        "title": "The Home Scale, Exterior",
+        "subtitle": "What the home patterns produce on the threshold side",
+        "description": "A vision of a home that honors the threshold, the shared courtyard, and natural materials.",
+        "prompt": "A single-family home at the edge of a shared courtyard, photographed from the courtyard at the warmest hour of the day. The home is two stories of natural materials: wood, lime-plaster, stone foundation, terracotta tile roof. A real porch with two wooden chairs and a small table sits between the front door and the courtyard, framed by climbing roses. Windows on every wall, made of real glass with wooden frames, some open. A small planted strip separates the porch from the shared path. A child's bicycle leans against a wall. The home reads as old and cared for, even though it could be newly built. In the background, three other homes around the same courtyard show similar warmth. The light is honeyed, the materials look touchable, the mood is welcoming."
+      },
+      {
+        "id": "home-interior",
+        "title": "The Home Scale, Interior",
+        "subtitle": "What the home patterns produce inside",
+        "description": "A vision of a kitchen-living-dining room that honors light from two sides, the kitchen as center, natural materials, and the hidden retreat.",
+        "prompt": "An interior view of a kitchen-living-dining room in a small home, late afternoon, light coming from windows on two adjacent walls. A large wooden table sits at the center, set for an unhurried meal. The kitchen opens directly onto the room, with a stone counter, copper pans, herbs on the sill. A window seat with a reading cushion is built into one wall, framed by bookshelves. The floor is wide-plank wood, slightly worn. A small woodstove. A view through the largest window of a small walled garden with one tree and a bench. The materials are natural and aged: wood, plaster, wool, stone. The mood is calm, inhabited, slightly Scandinavian, slightly Japanese, slightly Italian. Photographic, soft natural light, depth of field."
+      }
+    ],
+    "bibliography": [
+      {
+        "id": "alexander-pattern-language",
+        "priority": "P1",
+        "title": "A Pattern Language: Towns, Buildings, Construction",
+        "authors": "Christopher Alexander, Sara Ishikawa, Murray Silverstein",
+        "year": 1977,
+        "publisher": "Oxford University Press",
+        "note": "The 253-pattern canon. Read the patterns referenced on this site first, then browse.",
+        "category": "Foundational pattern books"
+      },
+      {
+        "id": "alexander-timeless-way",
+        "priority": "P1",
+        "title": "The Timeless Way of Building",
+        "authors": "Christopher Alexander",
+        "year": 1979,
+        "publisher": "Oxford University Press",
+        "note": "The philosophical companion to A Pattern Language.",
+        "category": "Foundational pattern books"
+      },
+      {
+        "id": "alexander-nature-of-order",
+        "priority": "P2",
+        "title": "The Nature of Order (four volumes)",
+        "authors": "Christopher Alexander",
+        "year": 2002,
+        "publisher": "Center for Environmental Structure",
+        "note": "The deeper, more mystical late work. Optional but rewarding.",
+        "category": "Foundational pattern books"
+      },
+      {
+        "id": "jacobs-death-life",
+        "priority": "P1",
+        "title": "The Death and Life of Great American Cities",
+        "authors": "Jane Jacobs",
+        "year": 1961,
+        "publisher": "Random House",
+        "note": "Still the most important book on cities. The four conditions and 'eyes on the street' come from here.",
+        "category": "City and street thinkers"
+      },
+      {
+        "id": "gehl-life-between-buildings",
+        "priority": "P1",
+        "title": "Life Between Buildings: Using Public Space",
+        "authors": "Jan Gehl",
+        "year": 1971,
+        "publisher": "Island Press (English edition 1987)",
+        "note": "The empirical case for human-scale urbanism.",
+        "category": "City and street thinkers"
+      },
+      {
+        "id": "gehl-cities-for-people",
+        "priority": "P1",
+        "title": "Cities for People",
+        "authors": "Jan Gehl",
+        "year": 2010,
+        "publisher": "Island Press",
+        "note": "The mature synthesis of fifty years of Copenhagen-based research.",
+        "category": "City and street thinkers"
+      },
+      {
+        "id": "appleyard-livable-streets",
+        "priority": "P1",
+        "title": "Livable Streets",
+        "authors": "Donald Appleyard",
+        "year": 1981,
+        "publisher": "University of California Press",
+        "note": "The classic San Francisco study on traffic and friendship.",
+        "category": "City and street thinkers"
+      },
+      {
+        "id": "moreno-2024",
+        "priority": "P2",
+        "title": "The 15-Minute City: A Solution to Saving Our Time and Our Planet",
+        "authors": "Carlos Moreno",
+        "year": 2024,
+        "publisher": "Wiley",
+        "note": "The contemporary articulation of the walkable city.",
+        "category": "City and street thinkers"
+      },
+      {
+        "id": "marohn-strong-towns",
+        "priority": "P2",
+        "title": "Strong Towns: A Bottom-Up Revolution to Rebuild American Prosperity",
+        "authors": "Charles L. Marohn Jr.",
+        "year": 2019,
+        "publisher": "Wiley",
+        "note": "The financial case against the suburb.",
+        "category": "City and street thinkers"
+      },
+      {
+        "id": "oldenburg-third-place",
+        "priority": "P1",
+        "title": "The Great Good Place: Cafes, Coffee Shops, Bookstores, Bars, Hair Salons, and Other Hangouts at the Heart of a Community",
+        "authors": "Ray Oldenburg",
+        "year": 1989,
+        "publisher": "Marlowe & Company",
+        "note": "Origin of 'third place'.",
+        "category": "Neighborhood and home patterns"
+      },
+      {
+        "id": "chapin-pocket-neighborhoods",
+        "priority": "P2",
+        "title": "Pocket Neighborhoods: Creating Small-Scale Community in a Large-Scale World",
+        "authors": "Ross Chapin",
+        "year": 2011,
+        "publisher": "Taunton",
+        "note": "The contemporary courtyard pattern.",
+        "category": "Neighborhood and home patterns"
+      },
+      {
+        "id": "durrett-cohousing",
+        "priority": "P3",
+        "title": "Creating Cohousing: Building Sustainable Communities",
+        "authors": "Charles Durrett, Kathryn McCamant",
+        "year": 2011,
+        "publisher": "New Society Publishers",
+        "note": "The cohousing playbook.",
+        "category": "Neighborhood and home patterns"
+      },
+      {
+        "id": "browning-14-patterns",
+        "priority": "P1",
+        "title": "14 Patterns of Biophilic Design: Improving Health and Well-Being in the Built Environment",
+        "authors": "William Browning, Catherine Ryan, Joseph Clancy",
+        "year": 2014,
+        "publisher": "Terrapin Bright Green",
+        "note": "The evidence-based shortlist. 10th anniversary edition 2024.",
+        "category": "Nature and biophilic design"
+      },
+      {
+        "id": "kellert-biophilic-design",
+        "priority": "P2",
+        "title": "Biophilic Design: The Theory, Science and Practice of Bringing Buildings to Life",
+        "authors": "Stephen Kellert, Judith Heerwagen, Martin Mador (eds.)",
+        "year": 2008,
+        "publisher": "Wiley",
+        "note": "The deeper academic anthology.",
+        "category": "Nature and biophilic design"
+      },
+      {
+        "id": "ulrich-1984",
+        "priority": "P3",
+        "title": "View through a window may influence recovery from surgery",
+        "authors": "Roger Ulrich",
+        "year": 1984,
+        "publisher": "Science",
+        "note": "The single most-cited paper in biophilic design.",
+        "category": "Nature and biophilic design"
+      },
+      {
+        "id": "kaplan-attention-restoration",
+        "priority": "P3",
+        "title": "The Experience of Nature: A Psychological Perspective",
+        "authors": "Rachel Kaplan, Stephen Kaplan",
+        "year": 1989,
+        "publisher": "Cambridge University Press",
+        "note": "Attention restoration theory.",
+        "category": "Nature and biophilic design"
+      },
+      {
+        "id": "howard-garden-cities",
+        "priority": "P2",
+        "title": "Garden Cities of To-morrow",
+        "authors": "Ebenezer Howard",
+        "year": 1898,
+        "publisher": "Sonnenschein",
+        "note": "The original Garden City manifesto. Short.",
+        "category": "Historical movements and traditions"
+      },
+      {
+        "id": "mumford-city-history",
+        "priority": "P3",
+        "title": "The City in History",
+        "authors": "Lewis Mumford",
+        "year": 1961,
+        "publisher": "Harcourt",
+        "note": "The deep history of cities.",
+        "category": "Historical movements and traditions"
+      },
+      {
+        "id": "krier-architecture-community",
+        "priority": "P3",
+        "title": "The Architecture of Community",
+        "authors": "Léon Krier",
+        "year": 2009,
+        "publisher": "Island Press",
+        "note": "The traditional urbanism counter-position.",
+        "category": "Historical movements and traditions"
+      },
+      {
+        "id": "appleton-prospect-refuge",
+        "priority": "P3",
+        "title": "The Experience of Landscape",
+        "authors": "Jay Appleton",
+        "year": 1975,
+        "publisher": "Wiley",
+        "note": "Origin of prospect-refuge theory.",
+        "category": "Nature and biophilic design"
+      },
+      {
+        "id": "mishra-2021-daylight",
+        "priority": "P3",
+        "title": "Access to Daylight at Home Improves Circadian Alignment, Sleep, and Mental Health in Healthy Adults: A Crossover Study",
+        "authors": "Mishra et al.",
+        "year": 2021,
+        "publisher": "International Journal of Environmental Research and Public Health",
+        "note": "Crossover study on home daylight and circadian health.",
+        "category": "Nature and biophilic design",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8507741/"
+      },
+      {
+        "id": "olmsted-theory",
+        "priority": "P3",
+        "title": "Frederick Law Olmsted: His Essential Theory",
+        "authors": "U.S. National Park Service",
+        "year": "n.d.",
+        "publisher": "NPS",
+        "note": "Concise summary of Olmsted's design philosophy.",
+        "category": "City and street thinkers",
+        "url": "https://www.nps.gov/articles/000/frederick-law-olmsted-his-essential-theory.htm"
+      },
+      {
+        "id": "wikipedia-15-minute-city",
+        "priority": "P3",
+        "title": "15-minute city (Wikipedia overview)",
+        "authors": "Various",
+        "year": 2026,
+        "publisher": "Wikipedia",
+        "note": "Good entry point for the concept.",
+        "category": "City and street thinkers",
+        "url": "https://en.wikipedia.org/wiki/15-minute_city"
+      },
+      {
+        "id": "woonerf-research",
+        "priority": "P3",
+        "title": "Woonerf (Wikipedia overview and Dutch design references)",
+        "authors": "Various",
+        "year": 2026,
+        "publisher": "Wikipedia",
+        "note": "Entry point for the woonerf concept.",
+        "category": "Neighborhood and home patterns",
+        "url": "https://en.wikipedia.org/wiki/Woonerf"
+      },
+      {
+        "id": "garden-city-movement",
+        "priority": "P3",
+        "title": "Garden city movement (Wikipedia overview)",
+        "authors": "Various",
+        "year": 2026,
+        "publisher": "Wikipedia",
+        "note": "Entry point for the Garden City movement.",
+        "category": "Historical movements and traditions",
+        "url": "https://en.wikipedia.org/wiki/Garden_city_movement"
+      },
+      {
+        "id": "vernacular-architecture",
+        "priority": "P3",
+        "title": "Vernacular architecture (general references)",
+        "authors": "Various",
+        "year": null,
+        "publisher": "Multiple",
+        "note": "Background reading on traditional building methods and natural materials.",
+        "category": "Historical movements and traditions"
+      },
+      {
+        "id": "cohousing-research",
+        "priority": "P3",
+        "title": "Cohousing research summaries",
+        "authors": "Various",
+        "year": null,
+        "publisher": "Multiple",
+        "note": "Background reading on cohousing design and outcomes.",
+        "category": "Neighborhood and home patterns",
+        "url": "https://rosschapin.com/cohousing-vs-pocket-neighborhoods-whats-the-difference/"
+      },
+      {
+        "id": "gehl-life-between",
+        "priority": "P1",
+        "title": "Life Between Buildings",
+        "authors": "Jan Gehl",
+        "year": 1971,
+        "publisher": "Island Press",
+        "note": "Source citation alias for life-between-buildings references.",
+        "category": "City and street thinkers"
+      }
+    ],
+    "flourishing_tags": {
+      "community": {
+        "label": "Community",
+        "description": "Patterns that produce encounter, conversation, and belonging.",
+        "color": "#B5532A"
+      },
+      "nature": {
+        "label": "Nature",
+        "description": "Patterns that bring daily contact with plants, water, sky, and weather.",
+        "color": "#5A6B3D"
+      },
+      "autonomy": {
+        "label": "Autonomy",
+        "description": "Patterns that let children, elders, and non-drivers live independent lives.",
+        "color": "#7A5C3A"
+      },
+      "sensory_richness": {
+        "label": "Sensory Richness",
+        "description": "Patterns that make the world reward touch, sight, sound, and smell.",
+        "color": "#8B6B3A"
+      },
+      "safety": {
+        "label": "Safety",
+        "description": "Patterns that produce real safety through eyes, scale, and slowness.",
+        "color": "#6B6055"
+      },
+      "restoration": {
+        "label": "Restoration",
+        "description": "Patterns that let humans rest, recover, and reset.",
+        "color": "#7A726B"
+      }
+    },
+    "open_research_threads": [
+      "What are the explicit design patterns of Hobbiton itself, both Tolkien text and the New Zealand film set, and how do they map to the patterns above?",
+      "What is the comparative cost of building to these patterns versus standard suburban patterns over a 50-year life cycle?",
+      "Which patterns have the strongest evidence of producing community among adults specifically, versus healthy child development, versus nature contact?",
+      "What is the role of climate in which patterns work where? A climate-by-pattern matrix would be valuable.",
+      "Which modern intentional communities have applied which patterns, and what worked and what failed in practice?",
+      "What is the political economy of building this way? Zoning, mortgage finance, code, parking minimums, and HOAs prevent most of these patterns. What is the realistic path?",
+      "How might Dew It Labs specifically enable people to build places that embody these patterns?"
+    ],
+    "future_versions": {
+      "v2_features": [
+        "Scale slider that smoothly moves the user from city view down through neighborhood to home",
+        "Pattern relationship graph showing how patterns connect (Alexander's original book has these)",
+        "User-submitted real-world examples of patterns in the wild",
+        "Climate-by-pattern matrix"
+      ],
+      "v1_scope_note": "v1 ships with filter and comparison toggle. Slider and graph are explicitly deferred. Do not include in v1 build."
+    }
+  }
